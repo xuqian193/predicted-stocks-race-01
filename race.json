@@ -1,0 +1,31 @@
+{
+  "slug": "predicted-stocks-race-01",
+  "asset_class": "stock",
+  "target_gross": 0.35,
+  "clip_usd": 4000,
+  "sl_bp": -75,
+  "tp_bp": 40,
+  "tp_soft_bp": 25,
+  "poll_s": 120,
+  "legs": [
+    {
+      "symbol": "SPY",
+      "weight": 0.7,
+      "price_hint": 731
+    },
+    {
+      "symbol": "USMV",
+      "weight": 0.3,
+      "price_hint": 102
+    }
+  ],
+  "splits": [
+    {
+      "id": "2026-12-22-session",
+      "trade_from": "2026-12-22T14:45:00Z",
+      "flat_by": "2026-12-22T20:50:00Z"
+    }
+  ],
+  "state_path": "runner-state.json",
+  "log_path": "runner.log.jsonl"
+}
