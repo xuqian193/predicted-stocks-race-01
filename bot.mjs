@@ -78,6 +78,7 @@ async function tick() {
   const now = Date.now();
   const acct = DRY ? { equity: '100000' } : await account();
   const equity = Number(acct.equity);
+  if (!Number.isFinite(equity) || equity <= 0) { log({ ev: 'bad_equity', raw: String(acct.equity).slice(0, 40) }); return; }
   const pos = DRY ? [] : await positions();
   const gross = pos.reduce((a, p) => a + Math.abs(Number(p.market_value ?? (Number(p.qty) * Number(p.mark_price || 0)))), 0);
   const split = splitNow(now);
